@@ -1,19 +1,30 @@
-{
-  "name": "the-prompt-lab",
-  "version": "1.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "@tanstack/react-query": "^5.56.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.1",
-    "vite": "^5.4.8"
-  }
+export const IMAGE_TOOLS = [
+  { k: 'higgsfield', n: 'Higgsfield', sub: 'Image Generation', badge: 'IMAGE' },
+  { k: 'chatgpt',    n: 'ChatGPT',    sub: 'DALL-E 3',         badge: 'IMAGE' },
+  { k: 'grok',       n: 'Grok',       sub: 'xAI Image',        badge: 'IMAGE' },
+  { k: 'metaai',     n: 'Meta AI',    sub: 'Meta Image',       badge: 'IMAGE' },
+  { k: 'gemini',     n: 'Gemini',     sub: 'Google Image',     badge: 'IMAGE' },
+  { k: 'horacle',    n: 'Horacle',    sub: 'AI Image',         badge: 'IMAGE' },
+  { k: 'falia',      n: 'Fal.ia',     sub: 'Fal Image',        badge: 'IMAGE' },
+  { k: 'aura',       n: 'Aura',       sub: 'Aura Image',       badge: 'IMAGE' },
+];
+
+export const VIDEO_TOOLS = [
+  { k: 'higgsfield', n: 'Higgsfield', sub: 'Video Generation', badge: 'VIDEO' },
+  { k: 'chatgpt',    n: 'ChatGPT',    sub: 'Video Gen',        badge: 'VIDEO' },
+  { k: 'grok',       n: 'Grok',       sub: 'xAI Video',        badge: 'VIDEO' },
+  { k: 'metaai',     n: 'Meta AI',    sub: 'Meta Video',       badge: 'VIDEO' },
+  { k: 'kling',      n: 'Kling',      sub: 'Kling Video',      badge: 'VIDEO' },
+  { k: 'aura',       n: 'Aura',       sub: 'Aura Video',       badge: 'VIDEO' },
+  { k: 'horacle',    n: 'Horacle',    sub: 'AI Video',         badge: 'VIDEO' },
+  { k: 'pixomatic',  n: 'Pixomatic',  sub: 'Multi-subject',    badge: 'VIDEO' },
+];
+
+export function getToolList(mode) {
+  return mode === 'image' ? IMAGE_TOOLS : VIDEO_TOOLS;
+}
+
+export function findTool(toolKey, mode) {
+  const list = getToolList(mode);
+  return list.find((t) => t.k === toolKey) ?? list[0];
 }
