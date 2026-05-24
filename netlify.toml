@@ -1,0 +1,35 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+# API routes must be declared BEFORE the SPA wildcard
+[[redirects]]
+  from = "/api/history/stats"
+  to = "/.netlify/functions/api-history"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/history/*"
+  to = "/.netlify/functions/api-history"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/history"
+  to = "/.netlify/functions/api-history"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/generate"
+  to = "/.netlify/functions/generate"
+  status = 200
+  force = true
+
+# SPA fallback — MUST be last
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
